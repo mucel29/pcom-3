@@ -1,12 +1,21 @@
+# C program
+CC = gcc
+CCFLAGS = -Wall -Werror -std=c11 -g
+LDFLAGS =
+SRCS = client.c parson.c requests.c
+
 # Python + Flask makefile
 
 VENV = .venv
 VENV_PYTHON3 = $(VENV)/bin/python3
 
-ADMIN ?= test:testpass
-PROGRAM ?= ../client
+ADMIN ?= cosmin.asavoae:3878beae733c
+PROGRAM ?= ./client
 
-all: venv deps
+all: venv deps client
+
+client: $(SRCS)
+	$(CC) $(CFLAGS) $(SRCS) -o client $(LDFLAGS)
 
 venv: $(VENV_PYTHON3)
 $(VENV_PYTHON3):
