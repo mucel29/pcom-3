@@ -78,7 +78,7 @@ ssize_t recv_tcp(const int sock, char *buffer, size_t size) {
     return p - buffer;
 }
 
-request_t *send_request(context_t *ctx, const char *method, const char *path, JSON_Value *body) {
+request_t *send_request(context_t *ctx, const char *method, const char *path, bool auth, JSON_Value *body) {
     int rc = 0;
 
     ctx->sock = server_connect();
@@ -94,8 +94,13 @@ request_t *send_request(context_t *ctx, const char *method, const char *path, JS
     sprintf(host, "%s:%d", SERVER_ADDR, SERVER_PORT);
 
     char cookie_header[BUFFER_SIZE] = {0};
-    if (strlen(ctx->cookies) > 0) {
-        sprintf(cookie_header, "Cookie: %s\r\n", ctx->cookies);
+    if (ctx->cookie != NULL && strlen(ctx->cookie) > 0) {
+        sprintf(cookie_header, "Cookie: %s\r\n", ctx->cookie);
+    }
+
+    char auth_header[BUFFER_SIZE] = {0};
+    if (auth) {
+        sprintf(auth_header, "Authorization: Bearer %s\r\n", ctx->jwt);
     }
 
     char request[BUFFER_SIZE] = {0};
@@ -104,10 +109,11 @@ request_t *send_request(context_t *ctx, const char *method, const char *path, JS
     "Host: %s\r\n"
     "Connection: close\r\n"
     "%s"
+    "%s"
     "Content-Type: application/json\r\n"
     "Content-Length: %zu\r\n"
     "\r\n"
-    "%s", method, path, host, cookie_header, strlen(body_serialized), body_serialized);
+    "%s", method, path, host, cookie_header, auth_header, strlen(body_serialized), body_serialized);
 
 //    LOG("request: %s", request);
 
@@ -122,6 +128,8 @@ request_t *send_request(context_t *ctx, const char *method, const char *path, JS
 
     rc = recv_tcp(ctx->sock, request, BUFFER_SIZE);
     DIE(rc < 0, "Failed to receive request.");
+
+//    LOG("response: \n%s", request);
 
     server_disconnect(ctx);
 
@@ -157,7 +165,7 @@ request_t *parse_request(context_t *ctx, const char* request) {
         char cookie[BUFFER_SIZE] = {0};
         strncpy(cookie, cookie_pointer, line_end - cookie_pointer);
 
-        sscanf(cookie, "Set-Cookie: %s", ctx->cookies);
+        sscanf(cookie, "Set-Cookie: %s", response->header.cookie);
     }
 
 
