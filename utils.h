@@ -4,7 +4,7 @@
 #define SERVER_ADDR "63.32.125.183"
 #define SERVER_PORT 8081
 
-#define ENABLE_LOGGING
+//#define ENABLE_LOGGING
 
 #define BUFFER_SIZE 2048
 
@@ -24,7 +24,5 @@
 #else
     #define LOG(msg, ...)
 #endif
-
-char* trim(char *str);
 
 #endif // UTILS_H

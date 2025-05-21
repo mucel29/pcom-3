@@ -2,7 +2,7 @@
 CC = gcc
 CCFLAGS = -Wall -Werror -std=c11 -g
 LDFLAGS =
-SRCS = client.c parson.c requests.c
+SRCS = client.c parson.c response.c request.c api.c
 
 # Python + Flask makefile
 
@@ -25,6 +25,6 @@ deps: venv
 	$(VENV_PYTHON3) -m pip install -r requirements.txt
 
 A ?= --debug --admin "$(ADMIN)"
-run:
+run: client
 	$(VENV_PYTHON3) checker.py $(PROGRAM) $(A)
 
