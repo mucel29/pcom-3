@@ -136,12 +136,12 @@ response_t *send_request(context_t *ctx, const request_t *req) {
         sprintf(cookie_header, "Cookie: %s\r\n", ctx->cookie);
     }
 
-    char auth_header[BUFFER_SIZE] = {0};
+    char auth_header[BUFFER_SIZE + 32] = {0};
     if (req->auth) {
         sprintf(auth_header, "Authorization: Bearer %s\r\n", ctx->jwt);
     }
 
-    char request[BUFFER_SIZE] = {0};
+    char request[3 * BUFFER_SIZE] = {0};
     sprintf(request,
     "%s %s HTTP/1.1\r\n"
     "Host: %s\r\n"

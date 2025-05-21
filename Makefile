@@ -1,6 +1,6 @@
 # C program
 CC = gcc
-CCFLAGS = -Wall -Werror -std=c11 -g
+CCFLAGS = -Wall -Werror -std=c11
 LDFLAGS =
 SRCS = client.c parson.c response.c request.c api.c
 
@@ -15,7 +15,7 @@ PROGRAM ?= ./client
 all: venv deps client
 
 client: $(SRCS)
-	$(CC) $(CFLAGS) $(SRCS) -o client $(LDFLAGS)
+	$(CC) $(CCFLAGS) $(SRCS) -o client $(LDFLAGS)
 
 venv: $(VENV_PYTHON3)
 $(VENV_PYTHON3):

@@ -45,7 +45,7 @@ JSON_Value *build_body(const char **fields, const field_type_t *field_types, siz
 }
 
 char *build_path(const char* path, const char *field, field_type_t type) {
-    static char result[256] = {0};
+    static char result[BUFFER_SIZE] = {0};
 
     // Read field from stdin
     char line[256] = {0};

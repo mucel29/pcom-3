@@ -1,6 +1,9 @@
 # C program
 client
 
+# Assignment archive
+*.zip
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

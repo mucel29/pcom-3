@@ -3,6 +3,24 @@
 
 <br>
 
+<!-- TOC -->
+* ['Borrowed' library](#borrowed-library)
+* [Notable API calls](#notable-api-calls)
+  * [`context_t`](#context_t)
+  * [`login / logout`](#login--logout)
+  * [`add_collection`](#add_collection)
+  * [`purge`](#purge)
+* [Helpers](#helpers)
+  * [TCP Helpers](#tcp-helpers)
+  * [`send_request`](#send_request)
+  * [`parse_response`](#parse_response)
+  * [`build_body`](#build_body)
+  * [`build_path`](#build_path)
+  * [`send_api`](#send_api)
+  * [`d_table_t`](#d_table_t)
+* [Personal Notes (Feedback)](#personal-notes-feedback)
+<!-- TOC -->
+
 <br>
 
 ## 'Borrowed' library
